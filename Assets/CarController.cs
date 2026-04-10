@@ -36,13 +36,13 @@ public class CarController : MonoBehaviour
         }
 
         // Clamp the velocity of the car to the max speed
-        rb.velocity = Vector3.ClampMagnitude(rb.velocity, maxSpeed);
+        rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
     }
 
     private void ApplyAcceleration()
     {
         // Only apply acceleration force if the car is below max speed
-        if (rb.velocity.sqrMagnitude < maxSpeed * maxSpeed)
+        if (rb.linearVelocity.sqrMagnitude < maxSpeed * maxSpeed)
         {
             rb.AddForce(transform.forward * currentAcceleration * Time.fixedDeltaTime);
         }
